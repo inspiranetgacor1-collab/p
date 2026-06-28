@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foto Kita Blur - Web Gesture App</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <main class="app-shell">
+    <section class="stage" aria-label="Hand gesture camera stage">
+      <video id="inputVideo" class="input-video" playsinline muted></video>
+      <canvas id="outputCanvas" class="output-canvas"></canvas>
+
+      <div class="topbar">
+        <div>
+          <p class="eyebrow">Foto Kita Blur</p>
+          <h1 id="modeLabel">Ready</h1>
+        </div>
+        <div class="top-actions">
+          <select id="cameraSelect" class="camera-select" aria-label="Pilih kamera"></select>
+          <button id="switchCameraButton" class="sound-button" type="button">Switch Kamera</button>
+          <button id="mirrorButton" class="sound-button is-on" type="button">Mirror ON</button>
+          <button id="soundButton" class="sound-button" type="button">Aktifkan Musik</button>
+          <div class="status-pill" id="statusPill">Camera idle</div>
+        </div>
+      </div>
+
+      <div class="center-message" id="startPanel">
+        <h2>Hand Gesture Detection</h2>
+        <p>Buka kamera, lalu gesture akan otomatis terbaca di browser.</p>
+        <button id="startButton" type="button">Mulai Kamera</button>
+      </div>
+
+      <div class="hint">
+        <span>V sign: blur + musik</span>
+        <span>Jempol: edge effect</span>
+        <span>Genggam: red mode</span>
+      </div>
+    </section>
+  </main>
+
+  <audio id="vsignAudio" src="./assets/foto-kita-blur.mp3" preload="auto" loop></audio>
+  <audio id="fistAudio" src="./assets/fist-sound.mp3" preload="auto" loop></audio>
+  <script src="./app.js"></script>
+</body>
+</html>
